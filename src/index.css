@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen&display=swap');
+
+@theme {
+  --font-pixel: "Silkscreen", monospace;
+  --font-terminal: "VT323", monospace;
+  
+  --color-cyan: #00ffff;
+  --color-cyan-dim: #008888;
+  --color-magenta: #ff00ff;
+  --color-magenta-dim: #880088;
+  --color-vanta: #020202;
+  --color-dark: #0a0a0a;
+}
+
+@layer base {
+  body {
+    @apply bg-vanta text-white antialiased overflow-hidden;
+    font-family: var(--font-terminal);
+  }
+}
+
+@layer utilities {
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .glitch-grid {
+    background-image: 
+      linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 0, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: -1px -1px;
+  }
+
+  .scanlines {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 0, 0, 0.2) 50%,
+      rgba(0, 0, 0, 0.2)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  @keyframes screen-tear {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    21% { transform: translateX(5px); }
+    22% { transform: translateX(0); }
+    80% { transform: translateX(0); }
+    81% { transform: translateX(8px); }
+    82% { transform: translateX(-3px); }
+    83% { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }
+
+  .animate-screen-tear {
+    animation: screen-tear 4s infinite linear;
+  }
+
+  @keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+    20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+    40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+    60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+    80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+    100% { clip-path: inset(30% 0 50% 0); transform: translate(1px, -1px); }
+  }
+
+  @keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+    20% { clip-path: inset(30% 0 20% 0); transform: translate(-2px, 2px); }
+    40% { clip-path: inset(70% 0 10% 0); transform: translate(2px, -2px); }
+    60% { clip-path: inset(20% 0 50% 0); transform: translate(-1px, 1px); }
+    80% { clip-path: inset(50% 0 30% 0); transform: translate(1px, -1px); }
+    100% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, 1px); }
+  }
+
+  .animate-glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  .animate-glitch-text::before,
+  .animate-glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+
+  .animate-glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #00ffff;
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+  }
+
+  .animate-glitch-text::after {
+    left: -2px;
+    text-shadow: 2px 0 #ff00ff;
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  }
+}
